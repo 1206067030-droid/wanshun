@@ -1,0 +1,1 @@
+{"name": "Gonrair - 空氣淨化器", "short_name": "Gonrair", "description": "家用母嬰級空氣淨化器專家 - Gonrair Air Purifier", "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#3B82F6", "orientation": "portrait-primary", "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

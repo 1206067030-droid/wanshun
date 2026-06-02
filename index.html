@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gonrair - 家用母嬰級空氣淨化器專家，提供高效、靜音、安全的空氣淨化解決方案">
+    <meta name="keywords" content="空氣淨化器,母嬰淨化器,Gonrair,HEPA,負離子">
+    <title>Gonrair - 家用母嬰級空氣淨化器</title>
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            200: '#BFDBFE',
+                            300: '#93C5FD',
+                            400: '#60A5FA',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                            900: '#1E3A8A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #BFDBFE 100%);
+        }
+        
+        .dark .gradient-bg {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 50%, #1D4ED8 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .dark .glass-effect {
+            background: rgba(30, 58, 138, 0.6);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+        }
+        
+        .dark .product-card:hover {
+            box-shadow: 0 20px 40px rgba(96, 165, 250, 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3B82F6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- 導航欄 -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-effect transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <span class="text-2xl font-bold bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent">Gonrair</span>
+                </a>
+                
+                <!-- 桌面端導航 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-primary-600 dark:text-primary-400 font-medium" data-i18n="nav.home">首頁</a>
+                    <a href="products.html" class="nav-link hover:text-primary-600 dark:hover:text-primary-400 transition-colors" data-i18n="nav.products">產品</a>
+                    <a href="about.html" class="nav-link hover:text-primary-600 dark:hover:text-primary-400 transition-colors" data-i18n="nav.about">關於我們</a>
+                    <a href="contact.html" class="nav-link hover:text-primary-600 dark:hover:text-primary-400 transition-colors" data-i18n="nav.contact">聯繫我們</a>
+                    
+                    <!-- 語言切換 -->
+                    <select id="langSelect" class="bg-transparent border border-primary-300 dark:border-primary-600 rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer">
+                        <option value="zh-TW">繁體中文</option>
+                        <option value="en">English</option>
+                    </select>
+                    
+                    <!-- 深色模式切換 -->
+                    <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors" aria-label="Toggle dark mode">
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- 移動端菜單按鈕 -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移動端菜單 -->
+        <div id="mobileMenu" class="hidden md:hidden glass-effect border-t border-primary-200 dark:border-primary-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block py-2 px-4 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors" data-i18n="nav.home">首頁</a>
+                <a href="products.html" class="block py-2 px-4 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors" data-i18n="nav.products">產品</a>
+                <a href="about.html" class="block py-2 px-4 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors" data-i18n="nav.about">關於我們</a>
+                <a href="contact.html" class="block py-2 px-4 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors" data-i18n="nav.contact">聯繫我們</a>
+                
+                <div class="pt-3 border-t border-primary-200 dark:border-primary-800 flex items-center justify-between">
+                    <select id="mobileLangSelect" class="bg-transparent border border-primary-300 dark:border-primary-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <option value="zh-TW">繁體中文</option>
+                        <option value="en">English</option>
+                    </select>
+                    
+                    <button id="mobileDarkModeToggle" class="p-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors">
+                        <svg class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                        </svg>
+                        <svg class="w-5 h-5 hidden dark:block text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 區域 -->
+    <section class="gradient-bg min-h-screen flex items-center pt-16 relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-primary-300 dark:bg-primary-800 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-blue-300 dark:bg-blue-800 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse delay-1000"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left space-y-6 fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight" data-i18n="hero.title">
+                        守護家人<br>
+                        <span class="bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent">清新呼吸</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-xl mx-auto lg:mx-0" data-i18n="hero.subtitle">
+                        Gonrair 家用母嬰級空氣淨化器，為您和家人創造健康、安全的居住環境。低音運行、高效過濾，讓每一次呼吸都安心。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="products.html" class="inline-flex items-center justify-center px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300" data-i18n="hero.cta.products">
+                            瀏覽產品
+                            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="contact.html" class="inline-flex items-center justify-center px-8 py-4 border-2 border-primary-600 text-primary-600 dark:text-primary-400 dark:border-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 font-semibold rounded-xl transition-all duration-300" data-i18n="hero.cta.contact">
+                            立即諮詢
+                        </a>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-6 pt-8 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">&lt;45dB</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1" data-i18n="hero.stat.noise">超低噪音</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">99.9%</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1" data-i18n="hero.stat.filtration">過濾效率</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">24H</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1" data-i18n="hero.stat.protection">全天守護</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative float-animation">
+                    <img src="images/{no.100012} (3).jpg" alt="Gonrair Air Purifier" class="rounded-2xl shadow-2xl w-full max-w-lg mx-auto" loading="eager">
+                    <div class="absolute -bottom-4 -right-4 bg-white dark:bg-gray-800 rounded-xl p-4 shadow-xl">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-green-600 dark:text-green-400" data-i18n="hero.badge.safe">安全認證</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">CE / RoHS / FCC</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 產品特色區域 -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="features.title">為何選擇 Gonrair？</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="features.subtitle">
+                    我們致力於提供最優質的空氣淨化解決方案，守護每一位家人的健康
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3" data-i18n="features.item1.title">超靜音設計</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="features.item1.desc">運行音量低於45dB，不影響睡眠，特別適合母嬰家庭使用</p>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3" data-i18n="features.item2.title">HEPA 高效過濾</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="features.item2.desc">醫療級 HEPA 濾網，有效去除 99.97% 的細菌、病毒和過敏原</p>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3" data-i18n="features.item3.title">負離子技術</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="features.item3.desc">釋放高濃度負離子，主動淨化空氣，消除異味和有害氣體</p>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3" data-i18n="features.item4.title">節能環保</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="features.item4.desc">低功耗設計，24小時持續運作僅需少量電力，環保又省錢</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 產品展示區域 -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="products.title">明星產品</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="products.subtitle">
+                    精心研發的空氣淨化系列，滿足不同場景需求
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 產品卡片 1 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-300 fade-in">
+                    <div class="relative overflow-hidden group">
+                        <img src="images/{no.100012} (3).jpg" alt="家用母嬰級空氣淨化器" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <a href="product-detail.html?id=home" class="w-full bg-white text-gray-900 py-2 rounded-lg text-center font-medium hover:bg-primary-500 hover:text-white transition-colors" data-i18n="products.viewDetails">查看詳情</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2" data-i18n="products.item1.name">家用母嬰級淨化器</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="products.item1.desc">大面積覆蓋 · 靜音運行 · 智能控制</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-i18n="products.item1.price">諮詢報價</span>
+                            <div class="flex items-center text-yellow-500">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span class="ml-1 text-sm text-gray-600 dark:text-gray-400">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 產品卡片 2 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-300 fade-in">
+                    <div class="relative overflow-hidden group">
+                        <img src="images/{no.100012} (7).jpg" alt="桌面負離子空氣淨化器" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <a href="product-detail.html?id=desktop" class="w-full bg-white text-gray-900 py-2 rounded-lg text-center font-medium hover:bg-primary-500 hover:text-white transition-colors" data-i18n="products.viewDetails">查看詳情</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2" data-i18n="products.item2.name">桌面負離子淨化器</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="products.item2.desc">藍牙音響 · LED燈光 · 迷你便攜</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-i18n="products.item2.price">諮詢報價</span>
+                            <div class="flex items-center text-yellow-500">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span class="ml-1 text-sm text-gray-600 dark:text-gray-400">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 產品卡片 3 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-300 fade-in">
+                    <div class="relative overflow-hidden group">
+                        <img src="images/{no.100012} (8).jpg" alt="便攜式車載空氣淨化器" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <a href="product-detail.html?id=car" class="w-full bg-white text-gray-900 py-2 rounded-lg text-center font-medium hover:bg-primary-500 hover:text-white transition-colors" data-i18n="products.viewDetails">查看詳情</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2" data-i18n="products.item3.name">車載空氣淨化器</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="products.item3.desc">香薰功能 · 小夜灯模式 · 超輕便攜</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-i18n="products.item3.price">諮詢報價</span>
+                            <div class="flex items-center text-yellow-500">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span class="ml-1 text-sm text-gray-600 dark:text-gray-400">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 產品卡片 4 -->
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all duration-300 fade-in">
+                    <div class="relative overflow-hidden group">
+                        <img src="images/{no.100012} (9).jpg" alt="活氧多功能果蔬殺菌機" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <a href="product-detail.html?id=ozone" class="w-full bg-white text-gray-900 py-2 rounded-lg text-center font-medium hover:bg-primary-500 hover:text-white transition-colors" data-i18n="products.viewDetails">查看詳情</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2" data-i18n="products.item4.name">活氧殺菌機</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="products.item4.desc">果蔬消毒 · 除農殘 · 定時功能</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-i18n="products.item4.price">諮詢報價</span>
+                            <div class="flex items-center text-yellow-500">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span class="ml-1 text-sm text-gray-600 dark:text-gray-400">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="products.html" class="inline-flex items-center px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300" data-i18n="products.viewAll">
+                    查看全部產品
+                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 信任指標區域 -->
+    <section class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="trust.title">值得信賴的品牌</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="trust.subtitle">
+                    30年行業經驗，服務全球100多個國家
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center fade-in">
+                    <div class="text-5xl font-bold text-primary-600 dark:text-primary-400 mb-2">20000</div>
+                    <div class="text-lg text-gray-600 dark:text-gray-400" data-i18n="trust.metric1">平方米廠房面積</div>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-5xl font-bold text-primary-600 dark:text-primary-400 mb-2">10000+</div>
+                    <div class="text-lg text-gray-600 dark:text-gray-400" data-i18n="trust.metric2">日均產量（件）</div>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-5xl font-bold text-primary-600 dark:text-primary-400 mb-2">30+</div>
+                    <div class="text-lg text-gray-600 dark:text-gray-400" data-i18n="trust.metric3">年行業經驗</div>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="text-5xl font-bold text-primary-600 dark:text-primary-400 mb-2">100+</div>
+                    <div class="text-lg text-gray-600 dark:text-gray-400" data-i18n="trust.metric4">出口國家數量</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 區域 -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6" data-i18n="cta.title">準備好改善您家的空氣品質了嗎？</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-8" data-i18n="cta.subtitle">
+                立即聯繫我們，獲取專屬的空氣淨化解決方案和最優惠報價
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="inline-flex items-center justify-center px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300" data-i18n="cta.button">
+                    免費諮詢
+                </a>
+                <a href="tel:+8526233879" class="inline-flex items-center justify-center px-8 py-4 border-2 border-primary-600 text-primary-600 dark:text-primary-400 dark:border-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 font-semibold rounded-xl transition-all duration-300">
+                    <svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    +852 6233 879
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="bg-gray-900 dark:bg-gray-950 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent">Gonrair</h3>
+                    <p class="text-gray-400 mb-6 max-w-md" data-i18n="footer.companyDesc">
+                        INFOREACH PLAYFUN LIMITED - 專注於空氣淨化技術研發與製造，致力於為全球家庭提供健康、安全的呼吸環境解決方案。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-full flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-full flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-full flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-i18n="footer.quickLinks">快速連結</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-primary-400 transition-colors" data-i18n="nav.home">首頁</a></li>
+                        <li><a href="products.html" class="hover:text-primary-400 transition-colors" data-i18n="nav.products">產品</a></li>
+                        <li><a href="about.html" class="hover:text-primary-400 transition-colors" data-i18n="nav.about">關於我們</a></li>
+                        <li><a href="contact.html" class="hover:text-primary-400 transition-colors" data-i18n="nav.contact">聯繫我們</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-i18n="footer.contactInfo">聯繫資訊</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-3 mt-0.5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span>INFOREACH PLAYFUN LIMITED</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <span>王先生</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <a href="tel:+8526233879" class="hover:text-primary-400 transition-colors">+852 6233 879</a>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <a href="mailto:xih645@xiahuan.bond" class="hover:text-primary-400 transition-colors">xih645@xiahuan.bond</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Gonrair by INFOREACH PLAYFUN LIMITED. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
